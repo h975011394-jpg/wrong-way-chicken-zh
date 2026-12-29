@@ -39,3 +39,4 @@ jobs:
           git add -A
           git commit -m "Add game files [game]" || exit 0
           git push
+# v2-wasted
