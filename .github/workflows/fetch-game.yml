@@ -1,0 +1,41 @@
+name: fetch-game
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    if: "!contains(github.event.head_commit.message, '[game]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download game files
+        run: |
+          mkdir -p "$(dirname brand/hen-sign-zh.webp)" && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/brand/hen-sign-zh.webp" -o "brand/hen-sign-zh.webp"
+          mkdir -p "$(dirname brand/hen-sign.webp)" && curl -fsSL "https://wrongwaychicken.ohscene.com/brand/hen-sign.webp" -o "brand/hen-sign.webp"
+          mkdir -p "$(dirname brand/icon-180.png)" && curl -fsSL "https://wrongwaychicken.ohscene.com/brand/icon-180.png" -o "brand/icon-180.png"
+          mkdir -p "$(dirname brand/icon-32.png)" && curl -fsSL "https://wrongwaychicken.ohscene.com/brand/icon-32.png" -o "brand/icon-32.png"
+          mkdir -p "$(dirname brand/icon-512.png)" && curl -fsSL "https://wrongwaychicken.ohscene.com/brand/icon-512.png" -o "brand/icon-512.png"
+          mkdir -p "$(dirname credits.html)" && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/credits.html" -o "credits.html"
+          mkdir -p "$(dirname how-to-play)" && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/how-to-play" -o "how-to-play"
+          mkdir -p "$(dirname index.html)" && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/index.html" -o "index.html"
+          mkdir -p "$(dirname manifest.webmanifest)" && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/manifest.webmanifest" -o "manifest.webmanifest"
+          for f in bike-hi bike-lo bill board bridge car-hi car-lo carU cone digger drain gantry lorry-hi lorry-lo lorryU phone racer-hi racer-lo tower trainC trainH trainT wheelB-hi wheelB-lo wheelC-hi wheelC-lo wheelL-hi wheelL-lo wheelR-hi wheelR-lo; do mkdir -p models && curl -fsSL "https://wrongwaychicken.ohscene.com/models/$f.bin" -o "models/$f.bin"; done
+          mkdir -p models && curl -fsSL "https://wrongwaychicken.ohscene.com/models/feathers.webp" -o "models/feathers.webp"
+          curl -fsSL "https://wrongwaychicken.ohscene.com/models/hen-skin-n.webp" -o "models/hen-skin-n.webp"
+          curl -fsSL "https://wrongwaychicken.ohscene.com/models/hen-skin.jpg" -o "models/hen-skin.jpg"
+          mkdir -p snd && curl -fsSL "https://wrongwaychicken.ohscene.com/snd/hen-voice.wav" -o "snd/hen-voice.wav"
+          for f in board count crash-view crash engine-sound full get hen-body hen-life hen-rig hen-view hen-wings hen hud main menu pad-view pad road rounds sim sound touch traffic version voice-cuts world; do mkdir -p src && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/src/$f.js" -o "src/$f.js"; done
+          for f in eye-water letters litter livery mats models moments plates post ready roadside sky spray; do mkdir -p src/gfx && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/src/gfx/$f.js" -o "src/gfx/$f.js"; done
+          for f in asphalt_arm asphalt_diff asphalt_nor_gl concrete_diff; do mkdir -p tex && curl -fsSL "https://wrongwaychicken.ohscene.com/tex/$f.jpg" -o "tex/$f.jpg"; done
+          mkdir -p vendor && curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/vendor/three.core.js" -o "vendor/three.core.js"
+          curl -fsSL "https://wrong-way-chicken-zh.h975011394.workers.dev/vendor/three.module.js" -o "vendor/three.module.js"
+          printf '# 逆行小鸡 Wrong Way Chicken 中文版\n\n3D 网页小游戏：一只小鸡在高速公路上逆行，躲车、跳车、钻卡车底。\n' > README.md
+      - name: Commit game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add game files [game]" || exit 0
+          git push
