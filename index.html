@@ -90,8 +90,8 @@ body.wasted-on canvas{filter:grayscale(.92) contrast(1.08) brightness(.82)}
     }catch(e){}
   }
   window.PLAY=function(ev){
-    if(ev==='lost'){setTimeout(function(){document.body.classList.add('wasted-on');w.classList.add('on');sound();},420);}
-    if(ev==='start'||ev==='restart'){document.body.classList.remove('wasted-on');w.classList.remove('on');}
+    if(ev==='lost'){clearTimeout(w._t1);clearTimeout(w._t2);setTimeout(function(){document.body.classList.add('wasted-on');w.classList.add('on');sound();w._t1=setTimeout(function(){w.classList.remove('on');},2600);w._t2=setTimeout(function(){document.body.classList.remove('wasted-on');},3200);},420);}
+    if(ev==='start'||ev==='restart'){clearTimeout(w._t1);clearTimeout(w._t2);document.body.classList.remove('wasted-on');w.classList.remove('on');}
   };
 })();
 </script>
